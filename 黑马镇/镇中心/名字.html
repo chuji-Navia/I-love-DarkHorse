@@ -1,0 +1,222 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>黑马镇 - 歌曲详情</title>
+    <style type="text/css">
+        /* 1. 全局基础设置 */
+        body {
+            margin: 0; padding: 0;
+            min-height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            font-family: 'Microsoft YaHei', sans-serif;
+            color: #fff;
+            overflow: hidden; /* 隐藏滚动条，让页面更清爽 */
+        }
+
+        /* =========================================
+           【修改点 1】：背景图层
+           把 url() 里面的路径换成这首歌对应的背景图路径
+        ========================================= */
+        .bg-layer {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            background-image: url("../image/名字.png"); /* 👈 改这里！ */
+            background-size: cover;
+            background-position: center bottom;
+            z-index: -2;
+        }
+
+        /* 背景暗色遮罩（保证不管背景图是亮是暗，字都能看清） */
+        .bg-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            background: rgba(0, 0, 0, 0.5); /* 50%黑遮罩 */
+            z-index: -1;
+        }
+
+        /* =========================================
+           以下是通用排版，不需要改
+        ========================================= */
+
+        /* 主面板（毛玻璃质感） */
+        .main-card {
+            width: 80%;
+            max-width: 800px;
+            height: 75vh; /* 高度占屏幕75% */
+            background: rgba(255, 255, 255, 0.05); /* 极淡白色 */
+            backdrop-filter: blur(20px); /* 毛玻璃模糊 */
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; /* 防止内部溢出 */
+        }
+
+        /* 头部信息区 */
+        .header-area {
+            padding: 30px 40px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.2); /* 稍微加深一点头部 */
+        }
+        
+        .header-area h1 {
+            margin: 0 0 10px 0;
+            font-size: 36px;
+            letter-spacing: 4px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .header-area .location {
+            font-size: 16px;
+            color: #aaa;
+            letter-spacing: 2px;
+        }
+        
+        .header-area .location::before {
+            content: "📍";
+            margin-right: 5px;
+        }
+
+        /* 歌词滚动区 */
+        .lyrics-area {
+            flex: 1; /* 占据剩余所有空间 */
+            padding: 40px;
+            overflow-y: auto; /* 如果歌词太长，只允许这里滚动 */
+            text-align: center; /* 歌词居中 */
+        }
+
+        /* 滚动条美化（让默认滚动条变细） */
+        .lyrics-area::-webkit-scrollbar { width: 6px; }
+        .lyrics-area::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+
+        /* 歌词文字样式 */
+        .lyrics-area p {
+            font-size: 18px;
+            line-height: 2.2; /* 歌词行距拉开，极度舒适 */
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        /* 返回按钮 */
+        .back-btn {
+            position: absolute;
+            top: 30px; right: 40px;
+            padding: 10px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            color: #fff; text-decoration: none;
+            font-size: 16px; letter-spacing: 2px;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        .back-btn:hover {
+            background: #fff; color: #000;
+            transform: translateX(-5px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 背景层 -->
+    <div class="bg-layer"></div>
+    <div class="bg-overlay"></div>
+
+    <!-- 返回按钮（链接回歌单页） -->
+    <a href="歌单.html" class="back-btn">← 返回歌单</a>
+
+    <!-- 中间的大面板 -->
+    <div class="main-card">
+        
+        <!-- =========================================
+             【修改点 2】：歌曲信息
+        ========================================= -->
+        <div class="header-area">
+            <h1>《名字》</h1> <!-- 👈 改歌名 -->
+            <div class="location">名字机场</div> <!-- 👈 改地标名 -->
+        </div>
+
+        <!-- =========================================
+             【修改点 3】：歌词内容
+             在这里放歌词，用 <p> 包裹，分段落
+        ========================================= -->
+        <div class="lyrics-area">
+            <p>
+                最后的焰火 持续燃烧你我<br>
+                面对面蜡像两座 爱已逐渐消融<br>
+                坍塌了做过的梦 模糊了我们的面容
+            </p>
+            <p>
+                称呼和问候 像放馊了的酒<br>
+                亲爱的叫不出口 对白拼拼凑凑<br>
+				拥挤的房间里头 塞不下我们的沉默
+            </p>
+			<p>
+        或许故事已经告一个段落
+    </p>
+    <p>
+        我不擦去你名字不可<br>
+        因为害怕回忆之中该死的承诺<br>
+        就让我们相信这是必然的结果<br>
+        转身之后只是个某某
+    </p>
+    <p>
+        我不擦去你名字不可<br>
+        因为害怕人潮之中我还是回头<br>
+        在阳光之下希望你会真的快乐<br>
+        你我的名字再没有以后
+    </p>
+    <p>
+        就当没遇过 没有互相探索<br>
+        忘了对大海呐喊 披着满天星斗<br>
+        叫着彼此的绰号 笑得在怀里打哆嗦
+    </p>
+    <p>
+        就当没哭过 没有署名寂寞<br>
+        为何用满满的刺 签收各种借口<br>
+        眼看着满满的爱 沦为无名氏的玩偶
+    </p>
+    <p>
+        或许故事早已告一个段落
+    </p>
+    <p>
+        我不擦去你名字不可<br>
+        因为害怕回忆之中该死的承诺<br>
+        就让我们相信这是必然的结果<br>
+        转身之后只是个某某
+    </p>
+    <p>
+        我不擦去你名字不可<br>
+        因为害怕人潮之中我还是回头<br>
+        在阳光之下希望你会真的快乐<br>
+        你我的名字再没有以后
+    </p>
+    <p>
+        若不擦去你名字不可<br>
+        一片流沙世界 你像海市和蜃楼<br>
+        就让我们相信这是必然的结果<br>
+        转身之后只是个某某
+    </p>
+    <p>
+        若不擦去我名字不可<br>
+        我完美的背影早已写满了哀愁<br>
+        在阳光之下希望你能找到快乐<br>
+        尽管那个名字不再是我
+    </p>
+    <p>
+        故事的开头 到故事的最后<br>
+        从红着脸微笑着 到红着眼泪流<br>
+        曾经熟悉的名字 今后列为失踪人口
+    </p>
+</div>
+            <!-- 👈 在这里继续复制 <p> 标签加长歌词 -->
+      
+
+    </div>
+
+</body>
+</html>
