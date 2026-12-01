@@ -1,0 +1,255 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>黑马镇 - 专属歌单</title>
+    <style type="text/css">
+        /* 1. 基础设置与暗色背景 */
+        body 
+		
+		{
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            /* 这里用了一个深色的渐变背景，你也可以换成你的虚化图片 */
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            font-family: 'Microsoft YaHei', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+			overflow-x: hidden;
+        }
+
+        /* 2. 歌单主容器（大毛玻璃面板） */
+        .playlist-container {
+            width: 90%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.05); /* 极淡的白色背景 */
+            backdrop-filter: blur(15px); /* 毛玻璃 */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        /* 3. 头部标题 */
+        .playlist-header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 20px;
+        }
+        .playlist-header h1 {
+            margin: 0;
+            font-size: 36px;
+            letter-spacing: 5px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+        .playlist-header p {
+            color: #888;
+            font-size: 14px;
+            margin-top: 10px;
+            letter-spacing: 2px;
+        }
+
+        /* 4. 每一首歌的列表项 */
+        .song-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none; /* 去掉超链接下划线 */
+            color: #fff;
+        }
+
+        /* 鼠标悬浮特效 */
+        .song-item:hover {
+            background: rgba(255, 255, 255, 0.15); /* 变亮 */
+            transform: translateX(10px); /* 向右平移 */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* 序号 */
+        .song-index {
+            font-size: 24px;
+            font-weight: 900;
+            color: rgba(255,255,255,0.2); /* 默认很暗 */
+            width: 60px;
+            transition: all 0.3s;
+        }
+        .song-item:hover .song-index {
+            color: #4facfe; /* 悬浮时序号变亮蓝色 */
+        }
+
+        /* 歌曲信息区 */
+        .song-info {
+            flex: 1; /* 占据中间所有空间 */
+        }
+        .song-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        /* 地标名 */
+        .song-location {
+            font-size: 14px;
+            color: #a0a0a0;
+            display: flex;
+            align-items: center;
+        }
+        /* 地标前的小图标（纯CSS画的点） */
+        .song-location::before {
+            content: "📍";
+            font-size: 12px;
+            margin-right: 5px;
+        }
+
+        /* 右侧的箭头 */
+        .song-arrow {
+            font-size: 20px;
+            color: rgba(255,255,255,0.3);
+            transition: all 0.3s;
+        }
+        .song-item:hover .song-arrow {
+            color: #fff;
+            transform: translateX(5px);
+        }
+    /* 右上角返回按钮样式 */
+.back-btn {
+    position: fixed;
+    top: 30px;
+    right: 40px;
+    padding: 10px 25px;
+    background: rgba(255, 255, 255, 0.1); /* 半透明背景 */
+    backdrop-filter: blur(10px); /* 毛玻璃效果 */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* 极细白边 */
+    border-radius: 30px; /* 胶囊圆角 */
+    color: #fff;
+    text-decoration: none; /* 去掉下划线 */
+    font-size: 16px;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    z-index: 100; /* 保证它在最上层 */
+}
+
+/* 鼠标悬浮时的特效 */
+.back-btn:hover {
+    background: #fff;
+    color: #000;
+    transform: translateX(-5px); /* 鼠标放上去微微向左移动 */
+    box-shadow: 0 0 20px rgba(255,255,255,0.4); /* 发光 */
+}
+	</style>
+</head>
+<body>
+<!-- 右上角返回按钮（把 href="地图.html" 改成你实际的页面名） -->
+<a href="地图.html" class="back-btn">← 返回地图</a>
+    <div class="playlist-container">
+        <!-- 头部 -->
+        <div class="playlist-header">
+            <h1>黑马镇漫游指南</h1>
+            <p>李荣浩 · 黑马镇地图</p>
+        </div>
+
+        <!-- 歌单列表 -->
+        <div class="playlist">
+            
+            <!-- 把 href="#" 改成你要跳转的页面路径 -->
+            <a href="名字.html" class="song-item">
+                <div class="song-index">01</div>
+                <div class="song-info">
+                    <div class="song-title">《名字》</div>
+                    <div class="song-location">名字机场</div>
+                </div>
+                <div class="song-arrow">→</div>
+            </a>
+
+            <a href="黑马.html" class="song-item">
+                <div class="song-index">02</div>
+                <div class="song-info">
+                    <div class="song-title">《黑马》</div>
+                    <div class="song-location">黑马牧场</div>
+                </div>
+                <div class="song-arrow">→</div>
+            </a>
+
+            <a href="另一端.html" class="song-item">
+                <div class="song-index">03</div>
+                <div class="song-info">
+                    <div class="song-title">《另一端》</div>
+                    <div class="song-location">另一端科技有限公司</div>
+                </div> 
+                <div class="song-arrow">→</div>
+            </a>
+
+            <a href="一百.html" class="song-item">
+                <div class="song-index">04</div>
+                <div class="song-info">
+                    <div class="song-title">《一百》</div>
+                    <div class="song-location">一百饮食店</div>
+                </div>
+                <div class="song-arrow">→</div>
+            </a>
+
+            <a href="恋人.html" class="song-item">
+                <div class="song-index">05</div>
+                <div class="song-info">
+                    <div class="song-title">《恋人》</div>
+                    <div class="song-location">恋人电影院</div>
+                </div>
+                <div class="song-arrow">→</div>
+            </a>
+
+            <a href="走走.html" class="song-item">
+                <div class="song-index">06</div>
+                <div class="song-info">
+                    <div class="song-title">《走走》</div>
+                    <div class="song-location">走走鞋业</div>
+                </div>
+                <div class="song-arrow">→</div>
+            </a>
+
+            <a href="轻轻田园系.html" class="song-item">
+                <div class="song-index">07</div>
+                <div class="song-info">
+                    <div class="song-title">《轻轻田园系》</div>
+                    <div class="song-location">轻轻田园系生态公园</div>
+                </div>
+                <div class="song-arrow">→</div>
+            </a>
+
+            <a href="海陆风.html" class="song-item">
+                <div class="song-index">08</div>
+                <div class="song-info">
+                    <div class="song-title">《海陆风》</div>
+                    <div class="song-location">海陆风气象站</div>
+                </div>
+                <div class="song-arrow">→</div>
+            </a>
+
+            <a href="鸿门宴.html" class="song-item">
+                <div class="song-index">09</div>
+                <div class="song-info">
+                    <div class="song-title">《鸿门宴》</div>
+                    <div class="song-location">鸿门宴酒楼</div>
+                </div>
+                <div class="song-arrow">→</div>
+            </a>
+
+            <a href="假面.html" class="song-item">
+                <div class="song-index">10</div>
+                <div class="song-info">
+                    <div class="song-title">《假面》</div>
+                    <div class="song-location">假面露天剧场</div>
+                </div>
+                <div class="song-arrow">→</div>
+            </a>
+
+</body>
+</html>

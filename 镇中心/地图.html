@@ -1,0 +1,110 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>黑马镇 - 探索选项</title>
+    <style type="text/css">
+        /* 1. 基础设置与全屏居中 */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex; 
+            justify-content: center;
+            align-items: center;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+
+        /* 2. 虚化背景（保留你之前的） */
+        .bg-blur {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            /* 确保你的图片路径正确 */
+            background-image: url('../image/TempDragFile_20261110_195345(1).png'); 
+            background-size: cover;
+            background-position: center;
+            filter: blur(10px); 
+            transform: scale(1.1);
+            z-index: -1;
+        }
+
+        /* 3. 毛玻璃卡片 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15); /* 半透明白 */
+            backdrop-filter: blur(15px); 
+            border: 1px solid rgba(255, 255, 255, 0.4); 
+            border-radius: 20px; 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); 
+            padding: 50px 60px; /* 留白 */
+            text-align: center;
+            width: 350px;
+        }
+
+        /* 标题样式 */
+        .glass-card h1 {
+            margin-top: 0;
+            margin-bottom: 40px;
+            color: #fff;
+            font-size: 28px;
+            letter-spacing: 3px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* 4. 核心：按钮组布局 */
+        .menu-group {
+            display: flex;
+            flex-direction: column; /* 垂直排列 */
+            gap: 20px; /* 按钮之间的间距 */
+        }
+
+        /* 5. 按钮的具体设计（高级感来源） */
+        .menu-btn {
+            display: block;
+            padding: 15px 20px;
+            font-size: 18px;
+            color: #fff;
+            text-decoration: none; /* 去掉下划线 */
+            background: rgba(255, 255, 255, 0.1); /* 默认半透明 */
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px; /* 圆角 */
+            transition: all 0.3s ease; /* 动画过渡，让变化很丝滑 */
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        /* 6. 鼠标悬浮特效（Hover） */
+        .menu-btn:hover {
+            background: rgba(255, 255, 255, 0.9); /* 悬浮时变白 */
+            color: #333; /* 文字变深色 */
+            transform: translateY(-5px); /* 往上浮动 */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* 加重阴影 */
+        }
+
+        /* 给“离开”按钮单独加个红色危险提示（可选） */
+        .menu-btn.danger:hover {
+            background: #ff4d4d;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 虚化背景 -->
+    <div class="bg-blur"></div>
+
+    <!-- 毛玻璃卡片 -->
+    <div class="glass-card">
+        <h1>黑马镇</h1>
+        
+        <!-- 按钮组 -->
+        <div class="menu-group">
+            <!-- href 里的内容改成你真实的链接路径 -->
+            <a href="歌单.html" class="menu-btn">开始参观</a>
+            <a href="李荣浩.html" class="menu-btn">关于镇长</a>
+            
+            <!-- 离开按钮加上 danger 类名，悬浮会变红 -->
+            <a href="../黑马镇.html" class="menu-btn danger">离开黑马镇</a>
+        </div>
+    </div>
+
+</body>
+</html>
